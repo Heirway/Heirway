@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B6472">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HeirWay">
+<title>HeirWay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one phone-width column, content scrolls, tab bar pinned to the bottom */
+  --ink:#14262E; --muted:#51656F; --teal:#1B6472; --wash:#E1EEF0; --line:#C5D3D8;
+  --bg:#F3F7F8; --card:#FFFFFF; --sun:#FCEFC9; --sun-ink:#6E5200; --ok:#2A7A4B;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100%;padding:calc(16px + env(safe-area-inset-top)) 20px calc(100px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{font:700 24px var(--serif);color:var(--teal)}
+.demo{background:var(--wash);color:var(--teal);font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+h1{font:700 30px/1.15 var(--serif);margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 22px}
+h2{font-size:17px;font-weight:600;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:0 20px;border:2px solid var(--line);border-radius:999px;background:var(--card);font-weight:500}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stepper{display:flex;align-items:center;gap:14px}
+.round{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:24px;line-height:1;display:grid;place-items:center}
+.round.fill{background:var(--teal);border-color:var(--teal);color:#fff}
+.count{font-size:22px;font-weight:600;min-width:24px;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;font-size:17px;margin-top:22px}
+.btn.small{width:auto;min-height:48px;padding:0 22px;margin:0}
+.btn.ghost{background:var(--card);color:var(--teal);border:2px solid var(--teal)}
+.note{font-size:13px;color:var(--muted);text-align:center;margin:14px 8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.two .card{padding:14px}
+.k{font-size:13px;color:var(--muted);margin:0 0 6px}
+.v{font-weight:600;margin:0;font-size:15px}
+.big{font:700 24px var(--serif);color:var(--teal);margin:0}
+.small-t{font-size:13px;color:var(--muted);margin:4px 0 0}
+.step{display:flex;gap:14px;align-items:flex-start;width:100%;min-height:60px;padding:10px 0;background:none;border:0;text-align:left}
+.mk{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--muted);background:var(--card)}
+.mk.progress{background:var(--teal);border-color:var(--teal);color:#fff}
+.mk.done{background:var(--ok);border-color:var(--ok)}
+.mk svg{width:18px;height:18px}
+.st-t{display:block;font-weight:500}
+.st-s{display:block;font-size:14px;color:var(--muted)}
+.st-s.on{color:var(--teal);font-weight:600}
+.pill{display:inline-block;background:var(--sun);color:var(--sun-ink);padding:3px 10px;border-radius:999px;font-size:13px;font-weight:500;margin-top:4px}
+.pill.ok{background:#DDF0E4;color:var(--ok)}
+.pill.plain{background:var(--wash);color:var(--muted)}
+.price{background:var(--wash);border-radius:16px;padding:16px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price p{margin:0}
+.bar{height:8px;background:var(--wash);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.doc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:left}
+.list{display:grid;gap:10px}
+.who{font-size:14px;color:var(--muted);margin:0 0 14px}
+.idcard{margin-bottom:14px}
+.idcard.locked{opacity:.6}
+.idhead{display:flex;gap:12px;align-items:flex-start}
+.doc{background:var(--wash);border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:15px;margin:10px 0}
+.eng{font-size:14px;color:var(--muted)}
+.pad{width:100%;height:140px;display:block;background:#fff;border:2px dashed var(--line);border-radius:12px;touch-action:none;margin:10px 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.ok-t{color:var(--ok);font-weight:600;margin:8px 0 0}
+.err-t{color:#9A3412;font-size:14px;margin:6px 0 0;min-height:20px}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tab{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;font-size:12px;font-weight:500;color:var(--muted)}
+.tab svg{width:24px;height:24px}
+.tab[aria-current="page"]{color:var(--teal);font-weight:600}
+.veil{position:fixed;inset:0;background:rgba(20,38,46,.55);display:grid;place-items:center;padding:20px;z-index:10}
+.sheet{background:var(--card);border-radius:20px;padding:22px;max-width:380px;width:100%}
+.sheet h3{font:700 22px var(--serif);margin:0 0 8px}
+.link{background:none;border:0;color:var(--teal);text-decoration:underline;font-size:14px;margin:18px auto 0;display:block;min-height:44px}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="tabs" aria-label="Main">
+  <button class="tab" data-a="go" data-v="intake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/></svg>Intake</button>
+  <button class="tab" data-a="go" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11M4 7h.01M4 12h.01M4 17h.01"/></svg>Plan</button>
+  <button class="tab" data-a="go" data-v="case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Case file</button>
+  <button class="tab" data-a="go" data-v="identity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Identity</button>
+</nav>
+<script>
+var REGIONS = ['Valencia','Andalucía','Murcia','Other region'];
+var WILLS = [['Dutch will','a Dutch will'],['Spanish will','a Spanish will'],['No will','no will'],['Not sure','will not confirmed']];
+var DOCS = [
+  ['will','Will','Copy of the will'],
+  ['certified','Certified and translated documents','From your Spanish professional'],
+  ['poa','Signed power of attorney','Added when you sign in Identity'],
+  ['deed','Deed from the Spanish notary','After the signing at the notary'],
+  ['tax','Spanish inheritance tax receipt','Proof of payment'],
+  ['registry','Property registry entry','House registered in your name'],
+  ['dutchtax','Dutch tax filing','From your Dutch professional']
+];
+var POA = {
+  nl: 'VOORBEELDTEKST, GEEN JURIDISCH DOCUMENT. Ik, [naam erfgenaam], machtig mijn Spaanse professional om namens mij op te treden bij de notaris voor de afwikkeling van de nalatenschap van [naam erflater].',
+  es: 'TEXTO DE EJEMPLO, NO ES UN DOCUMENTO LEGAL. Yo, [nombre del heredero], otorgo poder a mi profesional en España para que actúe en mi nombre ante el notario en la tramitación de la herencia de [nombre del causante].',
+  en: 'SAMPLE TEXT, NOT A LEGAL DOCUMENT. I, [heir’s name], authorise my Spanish professional to act for me at the notary in settling the estate of [deceased’s name].'
+};
+var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+var S, ink = false;
+
+function fresh() {
+  return { view:'intake', region:'Valencia', will:'Dutch will', heirs:2, planKey:'Valencia|Dutch will|2',
+    status:[2,1,0,0,0,0], docs:{will:true,certified:false,poa:false,deed:false,tax:false,registry:false,dutchtax:false},
+    verified:false, read:false, signed:false, lang:'nl', sheet:false };
+}
+S = fresh();
+
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function steps() {
+  var w = S.will, h = S.heirs;
+  var s1 = w === 'Dutch will' ? ['Find the will','Dutch professional']
+    : w === 'Spanish will' ? ['Request the will','Spanish professional']
+    : w === 'No will' ? ['Establish who the heirs are','Spanish professional']
+    : ['Check whether a will exists','Dutch and Spanish professionals'];
+  return [
+    {t:s1[0], o:s1[1]},
+    {t:w === 'Spanish will' ? 'Gather and certify documents' : 'Certify and translate documents', o:'Spanish professional'},
+    {t:'Sign the deed at a Spanish notary', o:h > 1 ? 'Spanish notary, each heir by power of attorney' : 'Spanish notary, you by power of attorney'},
+    {t:'Pay Spanish inheritance tax', o:'', chip:'Deadline reportedly 6 months · to verify'},
+    {t:h > 1 ? 'Register the house in your names' : 'Register the house in your name', o:'Spanish professional'},
+    {t:'Handle Dutch tax', o:'Dutch professional'}
+  ];
+}
+
+function willWords() { for (var i = 0; i < WILLS.length; i++) if (WILLS[i][0] === S.will) return WILLS[i][1]; return ''; }
+
+function intake() {
+  var r = REGIONS.map(function (x) { return '<button class="chip" data-a="region" data-val="' + esc(x) + '" aria-pressed="' + (S.region === x) + '">' + esc(x) + '</button>'; }).join('');
+  var w = WILLS.map(function (x) { return '<button class="chip" data-a="will" data-val="' + esc(x[0]) + '" aria-pressed="' + (S.will === x[0]) + '">' + esc(x[0]) + '</button>'; }).join('');
+  return '<p class="eyebrow">Intake</p><h1>Tell us about the property</h1>' +
+    '<p class="lead">Three answers are enough for your first plan. The rules engine turns them into your steps and deadlines.</p>' +
+    '<h2 style="margin-top:0">Where in Spain is the property?</h2><div class="chips">' + r + '</div>' +
+    '<h2>Is there a will?</h2><div class="chips">' + w + '</div>' +
+    '<div class="card row" style="margin-top:22px"><span style="font-weight:500">How many heirs?</span><span class="stepper">' +
+    '<button class="round" data-a="dec" aria-label="Fewer heirs">−</button><span class="count" aria-live="polite">' + S.heirs + '</span>' +
+    '<button class="round fill" data-a="inc" aria-label="More heirs">+</button></span></div>' +
+    '<button class="btn" data-a="see">See my steps</button>' +
+    '<p class="note">HeirWay never gives legal advice. Licensed notaries and lawyers do all regulated legal work.</p>' +
+    '<button class="link" data-a="reset">Reset demo</button>';
+}
+
+function plan() {
+  var list = steps(), next = S.status.indexOf(0), html = '';
+  list.forEach(function (s, i) {
+    var st = S.status[i];
+    var lab = st === 2 ? 'Done' : st === 1 ? 'In progress' : (i === next ? 'Next' : '');
+    var sub = [lab, s.o].filter(Boolean).join(' · ');
+    html += '<button class="step" data-a="step" data-i="' + i + '" aria-label="' + esc(s.t) + ', ' + (st === 2 ? 'done' : st === 1 ? 'in progress' : 'not started') + '. Tap to change status">' +
+      '<span class="mk ' + (st === 2 ? 'done' : st === 1 ? 'progress' : '') + '">' + (st === 2 ? CHECK : (i + 1)) + '</span>' +
+      '<span><span class="st-t">' + esc(s.t) + '</span>' +
+      (sub ? '<span class="st-s ' + (st === 1 ? 'on' : '') + '">' + esc(sub) + '</span>' : '') +
+      (s.chip ? '<span class="pill">' + esc(s.chip) + '</span>' : '') + '</span></button>';
+  });
+  var heirsNote = S.heirs > 1 ? '<p class="small-t">' + S.heirs + ' heirs: each heir completes their own identity check and power of attorney.</p>' : '';
+  return '<p class="eyebrow">Your plan</p><h1>Your steps, in order</h1>' +
+    '<p class="lead">Your case: ' + esc(S.region) + ', ' + esc(willWords()) + ', ' + S.heirs + (S.heirs === 1 ? ' heir' : ' heirs') + '</p>' +
+    '<div class="two"><div class="card"><p class="k">Which law applies</p><p class="v">Spanish rules for the property, Dutch rules for Dutch tax</p></div>' +
+    '<div class="card"><p class="k">Expected Spanish tax</p><p class="big">€ [estimate]</p><p class="small-t">Dutch tax credit: [how it applies]</p></div></div>' +
+    '<p class="small-t" style="margin:6px 0 0">Spanish inheritance tax differs by region. Your professional confirms the rules for ' + esc(S.region === 'Other region' ? 'your region' : S.region) + '.</p>' +
+    '<h2>Steps and deadlines</h2><div>' + html + '</div>' + heirsNote +
+    '<div class="price"><div><p style="font-size:14px;color:var(--teal);font-weight:600">One flat fee, everything included</p><p class="big" style="margin-top:4px">€ [your price]</p></div>' +
+    '<button class="btn small" data-a="go" data-v="case">Open case file</button></div>' +
+    '<p class="note">Tap a step to change its status. HeirWay never gives legal advice.</p>';
+}
+
+function caseFile() {
+  var n = 0; DOCS.forEach(function (d) { if (S.docs[d[0]]) n++; });
+  var rows = DOCS.map(function (d) {
+    var on = S.docs[d[0]];
+    return '<button class="doc-row" data-a="doc" data-k="' + d[0] + '"><span><span class="st-t">' + esc(d[1]) + '</span><span class="st-s">' + esc(d[2]) + '</span></span>' +
+      '<span class="pill ' + (on ? 'ok' : 'plain') + '" style="margin:0">' + (on ? 'Received' : 'Missing') + '</span></button>';
+  }).join('');
+  return '<p class="eyebrow">Case file</p><h1>Everything in one place</h1>' +
+    '<p class="who">Shared with you, your Dutch professional and your Spanish professional. Demo data only.</p>' +
+    '<div class="card"><div class="row"><span style="font-weight:600">' + n + ' of ' + DOCS.length + ' documents received</span></div>' +
+    '<div class="bar"><i style="width:' + Math.round(100 * n / DOCS.length) + '%"></i></div></div>' +
+    '<h2>Documents</h2><div class="list">' + rows + '</div>' +
+    '<p class="note">Tap a document to mark it received. The power of attorney updates when you sign.</p>';
+}
+
+function poaBlock() {
+  return '<div class="doc" id="poatext" lang="' + S.lang + '">' + esc(POA[S.lang]) + '</div>';
+}
+
+function identity() {
+  var s1 = '<div class="card idcard"><div class="idhead"><span class="mk ' + (S.verified ? 'done' : 'progress') + '">' + (S.verified ? CHECK : '1') + '</span><div>' +
+    '<span class="st-t" style="font-weight:600">Verify your identity</span><span class="st-s">Scan your passport or ID card, then a short selfie check.</span>' +
+    (S.verified ? '<span class="pill ok">Verified (demo)</span>' : '<span class="pill">Your turn</span>') + '</div></div></div>';
+  var s2;
+  if (!S.verified) {
+    s2 = '<div class="card idcard locked"><div class="idhead"><span class="mk">2</span><div><span class="st-t" style="font-weight:600">Review the power of attorney</span><span class="st-s">Read it in Dutch next to the Spanish original. Unlocks after the identity check.</span></div></div></div>';
+  } else {
+    s2 = '<div class="card idcard"><div class="idhead"><span class="mk ' + (S.read ? 'done' : 'progress') + '">' + (S.read ? CHECK : '2') + '</span><div><span class="st-t" style="font-weight:600">Review the power of attorney</span><span class="st-s">Read it in Dutch next to the Spanish original.</span></div></div>' +
+      '<div class="chips" style="margin-top:12px"><button class="chip" data-a="lang" data-l="nl" aria-pressed="' + (S.lang === 'nl') + '">Nederlands</button><button class="chip" data-a="lang" data-l="es" aria-pressed="' + (S.lang === 'es') + '">Español</button></div>' +
+      poaBlock() + '<p class="eng"><b>In English:</b> ' + esc(POA.en) + '</p>' +
+      '<button class="btn ghost small" style="margin-top:12px" data-a="read">' + (S.read ? 'Marked as read' : 'I have read it') + '</button></div>';
+  }
+  var s3;
+  if (!S.read) {
+    s3 = '<div class="card idcard locked"><div class="idhead"><span class="mk">3</span><div><span class="st-t" style="font-weight:600">Sign remotely</span><span class="st-s">Your signed copy is added to the shared case file.</span></div></div></div>';
+  } else if (S.signed) {
+    s3 = '<div class="card idcard"><div class="idhead"><span class="mk done">' + CHECK + '</span><div><span class="st-t" style="font-weight:600">Sign remotely</span><span class="st-s">Your signed copy is added to the shared case file.</span>' +
+      '<p class="ok-t">Signed copy added to the case file (demo).</p><p class="small-t">This demo signature has no legal value.</p></div></div></div>';
+  } else {
+    s3 = '<div class="card idcard"><div class="idhead"><span class="mk progress">3</span><div><span class="st-t" style="font-weight:600">Sign remotely</span><span class="st-s">Draw your signature with your finger.</span></div></div>' +
+      '<canvas class="pad" id="pad" aria-label="Signature area"></canvas><p class="err-t" id="padmsg"></p>' +
+      '<div class="btns"><button class="btn ghost small" data-a="clear">Clear</button><button class="btn small" data-a="sign">Sign</button></div></div>';
+  }
+  var cta = !S.verified ? '<button class="btn" data-a="startid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>Start identity check</button>'
+    : S.signed ? '<button class="btn" data-a="go" data-v="case">Open case file</button>' : '';
+  return '<p class="eyebrow">Remote formalities</p><h1>No trip to Spain needed</h1>' +
+    '<p class="lead">Prove who you are online, then sign a power of attorney so your Spanish professional can act for you at the notary.</p>' +
+    s1 + s2 + s3 + cta +
+    '<p class="note">HeirWay never gives legal advice. Your Dutch professional can explain the document before you sign.</p>';
+}
+
+function sheet() {
+  return '<div class="veil" role="dialog" aria-modal="true" aria-label="Identity check demo"><div class="sheet"><h3>Identity check (demo)</h3>' +
+    '<p style="margin:0 0 16px;color:var(--muted)">This demo does not use your camera, and nothing is stored or sent. Do not enter real passport details.</p>' +
+    '<button class="btn" style="margin-top:0" data-a="passid">Simulate a passed check</button>' +
+    '<button class="link" data-a="cancelid">Cancel</button></div></div>';
+}
+
+function render() {
+  var app = document.getElementById('app');
+  var body = S.view === 'plan' ? plan() : S.view === 'case' ? caseFile() : S.view === 'identity' ? identity() : intake();
+  app.innerHTML = '<div class="top"><span class="brand">HeirWay</span><span class="demo">Class demo</span></div>' + body + (S.sheet ? sheet() : '');
+  var tabs = document.querySelectorAll('.tab');
+  for (var i = 0; i < tabs.length; i++) {
+    var v = tabs[i].getAttribute('data-v');
+    if (v === S.view) tabs[i].setAttribute('aria-current', 'page'); else tabs[i].removeAttribute('aria-current');
+  }
+  if (S.view === 'identity') setupPad();
+}
+
+function go(v) {
+  S.view = v; S.sheet = false; render(); window.scrollTo(0, 0);
+  try { history.replaceState(null, '', '#' + v); } catch (e) {}
+}
+
+function setupPad() {
+  var c = document.getElementById('pad'); ink = false;
+  if (!c) return;
+  var r = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  c.width = w * r; c.height = h * r;
+  var x = c.getContext('2d'); x.scale(r, r);
+  x.lineWidth = 2.5; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#14262E';
+  var down = false;
+  function pos(e) { var b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+  c.addEventListener('pointerdown', function (e) { down = true; try { c.setPointerCapture(e.pointerId); } catch (err) {} var p = pos(e); x.beginPath(); x.moveTo(p[0], p[1]); });
+  c.addEventListener('pointermove', function (e) { if (!down) return; var p = pos(e); x.lineTo(p[0], p[1]); x.stroke(); ink = true; });
+  function end() { down = false; }
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+  c.clearPad = function () { x.clearRect(0, 0, w, h); ink = false; };
+}
+
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-a]');
+  if (!el) return;
+  var a = el.getAttribute('data-a');
+  if (a === 'go') { go(el.getAttribute('data-v')); }
+  else if (a === 'region') { S.region = el.getAttribute('data-val'); render(); }
+  else if (a === 'will') { S.will = el.getAttribute('data-val'); render(); }
+  else if (a === 'dec') { S.heirs = Math.max(1, S.heirs - 1); render(); }
+  else if (a === 'inc') { S.heirs = Math.min(10, S.heirs + 1); render(); }
+  else if (a === 'see') {
+    var key = S.region + '|' + S.will + '|' + S.heirs;
+    if (key !== S.planKey) { S.planKey = key; S.status = [1,0,0,0,0,0]; }
+    go('plan');
+  }
+  else if (a === 'step') { var i = +el.getAttribute('data-i'); S.status[i] = (S.status[i] + 1) % 3; render(); }
+  else if (a === 'doc') {
+    var k = el.getAttribute('data-k');
+    if (k === 'poa' && !S.docs.poa) { go('identity'); } else { S.docs[k] = !S.docs[k]; if (k === 'poa') S.signed = false; render(); }
+  }
+  else if (a === 'startid') { S.sheet = true; render(); }
+  else if (a === 'cancelid') { S.sheet = false; render(); }
+  else if (a === 'passid') { S.verified = true; S.sheet = false; render(); }
+  else if (a === 'lang') {
+    S.lang = el.getAttribute('data-l');
+    var t = document.getElementById('poatext'); if (t) { t.textContent = POA[S.lang]; t.setAttribute('lang', S.lang); }
+    var chips = document.querySelectorAll('[data-a="lang"]');
+    for (var j = 0; j < chips.length; j++) chips[j].setAttribute('aria-pressed', String(chips[j].getAttribute('data-l') === S.lang));
+  }
+  else if (a === 'read') { S.read = true; render(); }
+  else if (a === 'clear') { var c = document.getElementById('pad'); if (c && c.clearPad) c.clearPad(); }
+  else if (a === 'sign') {
+    if (!ink) { var m = document.getElementById('padmsg'); if (m) m.textContent = 'Draw your signature first.'; }
+    else { S.signed = true; S.docs.poa = true; render(); }
+  }
+  else if (a === 'reset') { S = fresh(); go('intake'); }
+});
+
+(function () {
+  var h = (location.hash || '').replace('#', '');
+  if (h === 'plan' || h === 'case' || h === 'identity' || h === 'intake') S.view = h;
+  render();
+})();
+</script>
+</body>
+</html>
